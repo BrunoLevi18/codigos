@@ -1,0 +1,38 @@
+
+
+        body {
+            background-color: #eef2e8;
+            color: #263326;
+            font-family: Arial;
+            margin: 35px;
+        }
+
+        h1 {
+            color: #315c35;
+            text-align: center;
+            font-size: 36px;
+        }
+
+        h2 {
+            color: #315c35;
+            margin-top: 30px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        img {
+            width: 500px;
+        }
+
+        a {
+            color: #315c35;
+        }
+
+        .destaque {
+            background-color: #dfe8d8;
+            padding: 12px;
+        }
+
