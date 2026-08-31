@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulário de Dinossauros</title>
+
+    <style>
+        body {font-family:Arial, Helvetica, sans-serif;
+            font-size:medium
+        }
+        h1 {color: green;}
+    </style>
+</head>
+
+<body>
+
+    <h1>Formulário sobre Dinossauros</h1>
+
+    <form action="#" method="post">
+
+        <label>Nome:</label>
+        <input type="text" name="nome">
+
+        <br><br>
+
+        <label>Idade:</label>
+        <input type="number" name="idade">
+
+        <br><br>
+
+        <label>Dinossauro favorito:</label>
+        <input type="text" name="dinossauro">
+
+        <br><br>
+
+        <label>Você gosta de dinossauros?</label>
+        <input type="radio" name="gosta" value="sim"> Sim
+        <input type="radio" name="gosta" value="nao"> Não
+
+        <br><br>
+
+        <label>Qual você prefere?</label>
+
+        <select name="preferido">
+            <option>T-Rex</option>
+            <option>Triceratops</option>
+            <option>Velociraptor</option>
+        </select>
+
+        <br><br>
+
+        <label>Por que você gosta de dinossauros?</label>
+        <br>
+        <textarea name="comentario"></textarea>
+
+        <br><br>
+
+        <input type="submit" value="Enviar">
+        <input type="reset" value="Limpar">
+
+    </form>
+
+</body>
+</html>
+
