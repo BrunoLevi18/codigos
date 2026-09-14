@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #1a1f2e;
+  color: #e8e4dc;
+  font-size: 15px;
+  line-height: 1.75;
+}
+ 
+header {
+  background: #0d1117;
+  border-bottom: 2px solid #c0392b;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+ 
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: .02em;
+}
+ 
+header img[src="logoceep.png"] {
+  display: block;
+  margin: 0 auto 1rem;
+  filter: brightness(0) invert(1);
+}
+ 
+header img:not([src="logoceep.png"]) {
+  display: none;
+}
+ 
+nav {
+  background: #0d1117;
+  padding: .8rem 2rem;
+  border-bottom: 1px solid #2a2f3e;
+}
+ 
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+ 
+nav a {
+  color: #c8c8cc;
+  text-decoration: none;
+  padding: .45rem 1rem;
+  border-radius: 4px;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  transition: color .2s, background .2s;
+}
+ 
+nav a:hover,
+nav a.ativo {
+  color: #fff;
+  background: #c0392b;
+}
+ 
+main {
+  display: block;
+  max-width: 800px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem 3rem;
+}
+ 
+center {
+  display: contents;
+}
+ 
+main h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #c0392b;
+  font-weight: 600;
+  margin: 2rem 0 .75rem;
+}
+ 
+main p {
+  background: #0d1117;
+  border: 1px solid #252b3b;
+  border-left: 3px solid #c0392b;
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem 1.5rem;
+  color: #b0b8c8;
+  font-size: .93rem;
+  line-height: 1.75;
+  margin-bottom: .5rem;
+  transition: background .2s, border-left-color .2s;
+}
+ 
+main p:hover {
+  background: #111620;
+  border-left-color: #e74c3c;
+}
+ 
+main p strong {
+  color: #e8e8ee;
+}
+
+main img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 0 8px 8px 0;
+  border-left: 3px solid #c0392b;
+  margin: 1.25rem 0 .5rem;
+  filter: brightness(.85) saturate(.9);
+  transition: filter .3s;
+}
+ 
+main img:hover {
+  filter: brightness(1) saturate(1);
+}
+
+hr {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 1.75rem;
+  color: #5a6070;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-top: 1px solid #1e2336;
+  margin-top: 2rem;
+}
