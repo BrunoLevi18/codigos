@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>forms</title>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        h1 {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>formulario</h1>
+
+    <form action="#" method="get">
+
+        <fieldset>
+            <legend>Dados Pessoais</legend>
+
+            <label for="nome">Nome:</label>
+            <input id="nome" name="nome" type="text" required>
+
+            <br><br>
+
+            <label for="email">E-mail:</label>
+            <input id="email" name="email" type="email" required>
+
+            <br><br>
+
+            <label for="telefone">Telefone:</label>
+            <input id="telefone" name="telefone" type="tel">
+
+            <br><br>
+
+            <label for="nascimento">Data de nascimento:</label>
+            <input id="nascimento" name="nascimento" type="date">
+
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Credenciais</legend>
+
+            <label for="senha">Senha:</label>
+            <input id="senha" name="senha" type="password"
+                   placeholder="mín. 6 caracteres" required>
+
+        </fieldset>
+
+        <br>
+
+        <button type="submit">Enviar</button>
+        <button type="reset">limpar</button>
+        <br><br>
+
+     
+
+    </form>
+
+</body>
+</html>
