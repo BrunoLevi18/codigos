@@ -15,6 +15,7 @@ palavra = random.choice(palavras)
 
 tentativas = 5
 letras_acertadas = []
+letras_tentadas = []
 
 print("\n--- JOGO DA FORCA ---")
 print("Você tem 5 tentativas.")
@@ -32,6 +33,7 @@ while tentativas > 0:
 
     print("\nPalavra:", palavra_mostrada)
     print("Tentativas restantes:", tentativas)
+    print("Letras tentadas:", letras_tentadas)
 
     if palavra_mostrada == palavra:
         print("Você acertou a palavra!")
@@ -42,6 +44,8 @@ while tentativas > 0:
     if tentativa == "":
         print("Digite alguma coisa.")
         continue
+
+    letras_tentadas.append(tentativa)
 
     if len(tentativa) > 1:
 
