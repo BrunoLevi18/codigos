@@ -1,70 +1,79 @@
-from flask import Flask, jsonify
-from datetime import datetime
+import random
 
-
-app = Flask(__name__)
-
-
-dinossauros = [
-    {
-        "nome": "Tyrannosaurus rex",
-        "tipo": "Carnívoro",
-        "periodo": "Cretáceo"
-    },
-    {
-        "nome": "Triceratops",
-        "tipo": "Herbívoro",
-        "periodo": "Cretáceo"
-    },
-    {
-        "nome": "Velociraptor",
-        "tipo": "Carnívoro",
-        "periodo": "Cretáceo"
-    }
+palavras = [
+    "python",
+    "banana",
+    "computador",
+    "escola",
+    "programacao",
+    "furadeira",
+    "teclado",
+    "internet"
 ]
 
+palavra = random.choice(palavras)
 
-@app.route("/")
-def inicio():
-    return """
-    <h1>Servidor DinoWorld funcionando!</h1>
-    <p>O Python está funcionando corretamente.</p>
-    <p>Acesse <a href="/api/dinossauros">/api/dinossauros</a>
-    para visualizar os dados.</p>
-    """
+tentativas = 5
+letras_acertadas = []
+
+print("\n--- JOGO DA FORCA ---")
+print("Você tem 5 tentativas.")
+print("Digite uma letra ou tente uma palavra inteira!")
+
+while tentativas > 0:
+
+    palavra_mostrada = ""
+
+    for letra in palavra:
+        if letra in letras_acertadas:
+            palavra_mostrada = palavra_mostrada + letra
+        else:
+            palavra_mostrada = palavra_mostrada + "_"
+
+    print("\nPalavra:", palavra_mostrada)
+    print("Tentativas restantes:", tentativas)
+
+    if palavra_mostrada == palavra:
+        print("Você acertou a palavra!")
+        break
+
+    tentativa = input("Sua tentativa: ").lower()
+
+    if tentativa == "":
+        print("Digite alguma coisa.")
+        continue
+
+    if len(tentativa) > 1:
+
+        if tentativa == palavra:
+            print("Boa! Você acertou a palavra!")
+            break
+
+        else:
+            print("A palavra está errada.")
+
+            for letra in tentativa:
+                if letra in palavra:
+                    if letra not in letras_acertadas:
+                        letras_acertadas.append(letra)
+
+            tentativas = tentativas - 1
+
+    else:
+
+        if tentativa in palavra:
+
+            if tentativa not in letras_acertadas:
+                letras_acertadas.append(tentativa)
+                print("Boa! Essa letra está na palavra.")
+            else:
+                print("Você já tentou essa letra.")
+
+        else:
+            print("Essa letra não está na palavra.")
+            tentativas = tentativas - 1
 
 
-@app.route("/api/dinossauros")
-def listar_dinossauros():
-
-    return jsonify({
-        "quantidade": len(dinossauros),
-        "dinossauros": dinossauros
-    })
-
-
-@app.route("/api/status")
-def status():
-
-    return jsonify({
-        "status": "online",
-        "projeto": "DinoWorld",
-        "servidor": "Flask",
-        "data": datetime.now().strftime("%d/%m/%Y %H:%M:%S")
-    })
-
-
-if __name__ == "__main__":
-
-    print("=" * 45)
-    print("🦖 DINOWORLD")
-    print("=" * 45)
-    print("Servidor iniciado!")
-    print("Acesse: http://127.0.0.1:5000")
-    print("=" * 45)
-
-    app.run(
-        debug=True,
-        host="127.0.0.1",
-        port=5000
-    )
+if tentativas == 0:
+    print("\nVocê perdeu!")
+    print("A palavra era:", palavra)
